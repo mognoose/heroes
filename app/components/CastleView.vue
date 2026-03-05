@@ -17,47 +17,12 @@
     <div class="ground" />
 
     <!-- Castle -->
-    <div class="castle">
-      <!-- Main Keep -->
-      <div class="keep">
-        <div class="keep-body">
-          <div class="keep-window" />
-          <div class="keep-window" />
-          <div class="keep-door" />
-        </div>
-        <div class="keep-roof" />
-        <div class="keep-flag">
-          <div class="flag-pole" />
-          <div class="flag-banner" />
-        </div>
-      </div>
-
-      <!-- Left Tower -->
-      <div class="tower tower-left">
-        <div class="tower-body">
-          <div class="tower-window" />
-        </div>
-        <div class="tower-roof" />
-      </div>
-
-      <!-- Right Tower -->
-      <div class="tower tower-right">
-        <div class="tower-body">
-          <div class="tower-window" />
-        </div>
-        <div class="tower-roof" />
-      </div>
-
-      <!-- Walls -->
-      <div class="wall wall-left" />
-      <div class="wall wall-right" />
-
-      <!-- Gate -->
-      <div class="gate">
-        <div class="gate-arch" />
-        <div class="portcullis" />
-      </div>
+    <div class="castle-wrapper">
+      <CastleGraphic />
     </div>
+
+    <!-- Castle Name -->
+    <div class="castle-name">{{ castle.currentLevelInfo.name }}</div>
 
     <!-- Title -->
     <h1 class="game-title">Castle of Heroes</h1>
@@ -97,8 +62,10 @@
 
 <script setup lang="ts">
 import { useResourcesStore } from '~/stores/resources'
+import { useCastleStore } from '~/stores/castle'
 
 const resources = useResourcesStore()
+const castle = useCastleStore()
 
 defineEmits<{
   navigate: [destination: 'explore' | 'build']
@@ -205,276 +172,13 @@ defineEmits<{
   background: linear-gradient(180deg, #2d5a2d, transparent);
 }
 
-/* ── Castle ── */
-.castle {
+/* ── Castle Wrapper ── */
+.castle-wrapper {
   position: absolute;
   bottom: 45%;
   left: 50%;
   transform: translateX(-50%);
-  width: 220px;
-  height: 180px;
   z-index: 3;
-}
-
-/* Keep */
-.keep {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-}
-
-.keep-body {
-  width: 80px;
-  height: 100px;
-  background: linear-gradient(135deg, #8b8378 0%, #6b6460 50%, #5a524e 100%);
-  border: 2px solid #4a4340;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 8px;
-  padding-bottom: 4px;
-  position: relative;
-}
-
-/* Battlements on keep */
-.keep-body::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  left: -2px;
-  right: -2px;
-  height: 8px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #6b6460 0px,
-      #6b6460 10px,
-      transparent 10px,
-      transparent 16px
-    );
-}
-
-.keep-window {
-  width: 12px;
-  height: 18px;
-  background: #ffd54f;
-  border-radius: 6px 6px 0 0;
-  box-shadow: 0 0 6px 2px rgba(255, 213, 79, 0.4);
-  position: relative;
-}
-
-.keep-window::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: #4a4340;
-  transform: translateX(-50%);
-}
-
-.keep-door {
-  width: 22px;
-  height: 30px;
-  background: #3e2723;
-  border-radius: 11px 11px 0 0;
-  border: 2px solid #4a4340;
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.keep-roof {
-  width: 0;
-  height: 0;
-  border-left: 50px solid transparent;
-  border-right: 50px solid transparent;
-  border-bottom: 40px solid #8b1a1a;
-  position: absolute;
-  top: -48px;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
-}
-
-.keep-flag {
-  position: absolute;
-  top: -78px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-}
-
-.flag-pole {
-  width: 2px;
-  height: 30px;
-  background: #5a524e;
-  margin: 0 auto;
-}
-
-.flag-banner {
-  width: 18px;
-  height: 12px;
-  background: #d4af37;
-  position: absolute;
-  top: 0;
-  left: 2px;
-  clip-path: polygon(0 0, 100% 20%, 80% 50%, 100% 80%, 0 100%);
-  animation: flag-wave 2s ease-in-out infinite;
-}
-
-@keyframes flag-wave {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.85) skewY(-2deg); }
-}
-
-/* Towers */
-.tower {
-  position: absolute;
-  bottom: 0;
-  z-index: 4;
-}
-
-.tower-left {
-  left: 0;
-}
-
-.tower-right {
-  right: 0;
-}
-
-.tower-body {
-  width: 40px;
-  height: 80px;
-  background: linear-gradient(135deg, #7a7068 0%, #5a524e 100%);
-  border: 2px solid #4a4340;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.tower-body::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -2px;
-  right: -2px;
-  height: 6px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #5a524e 0px,
-      #5a524e 7px,
-      transparent 7px,
-      transparent 12px
-    );
-}
-
-.tower-window {
-  width: 10px;
-  height: 14px;
-  background: #ffd54f;
-  border-radius: 5px 5px 0 0;
-  box-shadow: 0 0 4px 1px rgba(255, 213, 79, 0.3);
-}
-
-.tower-roof {
-  width: 0;
-  height: 0;
-  border-left: 26px solid transparent;
-  border-right: 26px solid transparent;
-  border-bottom: 28px solid #6d1515;
-  position: absolute;
-  top: -34px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Walls */
-.wall {
-  position: absolute;
-  bottom: 0;
-  height: 50px;
-  background: linear-gradient(180deg, #6b6460 0%, #5a524e 100%);
-  border: 2px solid #4a4340;
-  z-index: 3;
-}
-
-.wall::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -2px;
-  right: -2px;
-  height: 6px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #5a524e 0px,
-      #5a524e 7px,
-      transparent 7px,
-      transparent 12px
-    );
-}
-
-.wall-left {
-  left: 40px;
-  right: calc(50% + 40px);
-  width: auto;
-}
-
-.wall-right {
-  left: calc(50% + 40px);
-  right: 40px;
-  width: auto;
-}
-
-/* Gate */
-.gate {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-}
-
-.gate-arch {
-  width: 30px;
-  height: 40px;
-  border: 3px solid #4a4340;
-  border-radius: 15px 15px 0 0;
-  background: #1a1a1a;
-  position: relative;
-}
-
-.portcullis {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  bottom: 0;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 5px,
-      #5a524e 5px,
-      #5a524e 6px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 5px,
-      #5a524e 5px,
-      #5a524e 6px
-    );
-  opacity: 0.6;
 }
 
 /* ── Title ── */
@@ -636,4 +340,20 @@ defineEmits<{
   min-width: 24px;
   text-align: center;
 }
+
+/* ── Castle Name ── */
+.castle-name {
+  position: absolute;
+  bottom: 43%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  color: #d4c4a0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
 </style>
