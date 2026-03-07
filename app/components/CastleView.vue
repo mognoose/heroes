@@ -40,6 +40,12 @@
         <span class="btn-label">Build Castle</span>
         <span class="btn-subtitle">Expand your stronghold</span>
       </button>
+
+      <button class="menu-btn hero-btn" @click="$emit('navigate', 'hero')">
+        <span class="btn-icon">🧙</span>
+        <span class="btn-label">Hero</span>
+        <span class="btn-subtitle">Inspect skills, gear &amp; troops</span>
+      </button>
     </div>
 
     <!-- Resource Bar -->
@@ -68,7 +74,7 @@ const resources = useResourcesStore()
 const castle = useCastleStore()
 
 defineEmits<{
-  navigate: [destination: 'explore' | 'build']
+  navigate: [destination: 'explore' | 'build' | 'hero']
 }>()
 </script>
 
@@ -268,6 +274,18 @@ defineEmits<{
 
 .build-btn::before {
   background: linear-gradient(135deg, rgba(140, 122, 74, 0.3), transparent);
+}
+
+.hero-btn {
+  background: linear-gradient(135deg, #2a1a3a 0%, #4a2a5a 50%, #2a1a3a 100%);
+  border-color: #8c4a8c;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero-btn::before {
+  background: linear-gradient(135deg, rgba(140, 74, 140, 0.3), transparent);
 }
 
 .btn-icon {

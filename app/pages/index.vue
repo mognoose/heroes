@@ -7,7 +7,7 @@
 <script setup lang="ts">
 const router = useRouter()
 
-function onNavigate(destination: 'explore' | 'build') {
+function onNavigate(destination: 'explore' | 'build' | 'hero') {
   router.push(`/${destination}`)
 }
 </script>
